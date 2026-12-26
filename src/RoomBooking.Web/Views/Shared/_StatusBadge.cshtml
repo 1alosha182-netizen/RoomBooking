@@ -1,0 +1,11 @@
+﻿@using RoomBooking.Web.Domain.Entities
+@model BookingStatus
+
+@if (Model == BookingStatus.Active)
+{
+    <span class="badge bg-success">Active</span>
+}
+else
+{
+    <span class="badge bg-secondary">Cancelled</span>
+}

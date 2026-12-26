@@ -1,0 +1,73 @@
+﻿@model RoomBooking.Web.Models.ViewModels.RoomListViewModel
+@{
+    ViewData["Title"] = "Rooms";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Meeting Rooms</h1>
+    <a class="btn btn-outline-primary" asp-controller="Bookings" asp-action="My">My Bookings</a>
+</div>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label class="form-label" for="minCapacity">Min capacity</label>
+        <input type="number" class="form-control" id="minCapacity" name="minCapacity"
+               value="@Model.MinCapacity" min="1" max="50" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="floor">Floor</label>
+        <input type="number" class="form-control" id="floor" name="floor"
+               value="@Model.Floor" min="0" max="20" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="hasProjector">Projector</label>
+        <select class="form-select" id="hasProjector" name="hasProjector">
+            <option value="">Any</option>
+            <option value="true" selected="@(Model.HasProjector == true)">Yes</option>
+            <option value="false" selected="@(Model.HasProjector == false)">No</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Reset</a>
+    </div>
+</form>
+
+@if (Model.Rooms.Count == 0)
+{
+    <div class="alert alert-info">No active rooms match the selected filters.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var room in Model.Rooms)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@room.Name</h5>
+                        <p class="card-text text-muted mb-2">
+                            Floor @room.Floor • Capacity: @room.Capacity
+                        </p>
+                        <div class="mb-3">
+                            @if (room.HasProjector)
+                            {
+                                <span class="badge bg-info text-dark me-1">Projector</span>
+                            }
+                            @if (room.HasTv)
+                            {
+                                <span class="badge bg-secondary">TV</span>
+                            }
+                        </div>
+                        <div class="mt-auto d-flex gap-2">
+                            <a class="btn btn-sm btn-outline-primary"
+                               asp-action="Details" asp-route-id="@room.Id">Schedule</a>
+                            <a class="btn btn-sm btn-primary"
+                               asp-controller="Bookings" asp-action="Create" asp-route-roomId="@room.Id">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

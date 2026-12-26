@@ -1,0 +1,64 @@
+﻿@using RoomBooking.Web.Domain.Entities
+@model RoomBooking.Web.Models.ViewModels.MyBookingsViewModel
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My Bookings</h1>
+    <a class="btn btn-primary" asp-controller="Rooms" asp-action="Index">Book a room</a>
+</div>
+
+<div class="btn-group mb-3" role="group">
+    <a class="btn btn-outline-secondary @(Model.SelectedStatus is null ? "active" : "")"
+       asp-action="My">All</a>
+    <a class="btn btn-outline-secondary @(Model.SelectedStatus == BookingStatus.Active ? "active" : "")"
+       asp-action="My" asp-route-status="@BookingStatus.Active">Active</a>
+    <a class="btn btn-outline-secondary @(Model.SelectedStatus == BookingStatus.Cancelled ? "active" : "")"
+       asp-action="My" asp-route-status="@BookingStatus.Cancelled">Cancelled</a>
+</div>
+
+@if (Model.Bookings.Count == 0)
+{
+    <div class="alert alert-info">No bookings found.</div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Title</th>
+                <th>Date & Time (Europe/Rome)</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model.Bookings)
+            {
+                var canCancel = b.Status == BookingStatus.Active && b.StartTimeUtc > DateTime.UtcNow;
+                <tr>
+                    <td>
+                        <a asp-controller="Rooms" asp-action="Details" asp-route-id="@b.RoomId">@b.RoomName</a>
+                    </td>
+                    <td>@b.Title</td>
+                    <td>
+                        @b.StartTimeRome.ToString("yyyy-MM-dd HH:mm") – @b.EndTimeRome.ToString("HH:mm")
+                    </td>
+                    <td><partial name="_StatusBadge" model="b.Status" /></td>
+                    <td class="text-end">
+                        @if (canCancel)
+                        {
+                            <form asp-action="Cancel" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@b.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

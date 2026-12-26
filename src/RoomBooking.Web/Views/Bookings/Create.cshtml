@@ -1,0 +1,53 @@
+﻿@model RoomBooking.Web.Models.ViewModels.CreateBookingViewModel
+@{
+    ViewData["Title"] = "Book Room";
+}
+
+<h1 class="h3 mb-3">Book @Model.RoomName</h1>
+
+<form asp-action="Create" method="post" class="row g-3" style="max-width: 600px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="RoomId" />
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-12">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="Sprint planning" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="DateRome" class="form-label">Date (Rome)</label>
+        <input asp-for="DateRome" type="date" class="form-control" />
+        <span asp-validation-for="DateRome" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="StartTimeRome" class="form-label">Start (Rome)</label>
+        <input asp-for="StartTimeRome" type="time" step="900" class="form-control" />
+        <span asp-validation-for="StartTimeRome" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="EndTimeRome" class="form-label">End (Rome)</label>
+        <input asp-for="EndTimeRome" type="time" step="900" class="form-control" />
+        <span asp-validation-for="EndTimeRome" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Create booking</button>
+        <a class="btn btn-outline-secondary"
+           asp-controller="Rooms" asp-action="Details" asp-route-id="@Model.RoomId">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
