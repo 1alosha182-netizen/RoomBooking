@@ -1,6 +1,5 @@
 namespace RoomBooking.Web.Domain.Entities;
 
-
 public class Room
 {
     public int Id { get; set; }

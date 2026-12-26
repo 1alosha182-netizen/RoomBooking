@@ -58,10 +58,11 @@ public class BookingsController : ControllerBase
         {
             return NotFound(new { message = ex.Message });
         }
-        catch (ForbiddenException ex)
+        catch (ForbiddenException)
         {
             return Forbid();
         }
+    
     }
 
     [HttpPost]

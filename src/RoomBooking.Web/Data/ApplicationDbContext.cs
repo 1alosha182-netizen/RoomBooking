@@ -1,6 +1,6 @@
-﻿using RoomBooking.Web.Domain.Entities;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using RoomBooking.Web.Domain.Entities;
 
 namespace RoomBooking.Web.Data;
 
@@ -18,36 +18,19 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         base.OnModelCreating(builder);
 
-        builder.Entity<ApplicationUser>(entity =>
-        {
-            entity.Property(u => u.FullName)
-                .HasMaxLength(100)
-                .IsRequired();
-        });
-
         builder.Entity<Room>(entity =>
         {
-            entity.Property(r => r.Name)
-                .HasMaxLength(100)
-                .IsRequired();
-
-            entity.HasIndex(r => r.Name)
-                .IsUnique();
-
-            entity.Property(r => r.IsActive)
-                .HasDefaultValue(true);
+            entity.Property(r => r.Name).HasMaxLength(100).IsRequired();
+            entity.HasIndex(r => r.Name).IsUnique();
         });
 
         builder.Entity<Booking>(entity =>
         {
-            entity.Property(b => b.Title)
-                .HasMaxLength(150)
-                .IsRequired();
+            entity.Property(b => b.Title).HasMaxLength(150).IsRequired();
+            entity.Property(b => b.Description).HasMaxLength(500);
 
-            entity.Property(b => b.Description)
-                .HasMaxLength(500);
-
-            entity.HasIndex(b => new { b.RoomId, b.StartTime });
+            entity.HasIndex(b => new { b.RoomId, b.StartTime, b.EndTime });
+            entity.HasIndex(b => new { b.UserId, b.StartTime, b.EndTime });
 
             entity.HasOne(b => b.Room)
                 .WithMany(r => r.Bookings)
@@ -55,7 +38,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(b => b.User)
-                .WithMany(u => u.Bookings)
+                .WithMany()
                 .HasForeignKey(b => b.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
