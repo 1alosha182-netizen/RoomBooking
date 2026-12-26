@@ -1,6 +1,9 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using RoomBooking.Web.Application.Services;
 using RoomBooking.Web.Data;
+using RoomBooking.Web.Data.Repositories;
 using RoomBooking.Web.Domain.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +23,17 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+
+// Repositories (SOLID: Dependency Inversion)
+builder.Services.AddScoped<IRoomRepository, RoomRepository>();
+builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+
+// Application services
+builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+
+// FluentValidation validators
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
