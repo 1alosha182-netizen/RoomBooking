@@ -1,0 +1,58 @@
+﻿@model RoomBooking.Web.Models.ViewModels.AdminRoomFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Edit Room" : "Create Room";
+    var actionUrl = isEdit ? $"/Admin/Rooms/Edit/{Model.Id}" : "/Admin/Rooms/Create";
+}
+
+<h1 class="h3 mb-3">@(isEdit ? $"Edit {Model.Name}" : "Create Room")</h1>
+
+<form method="post" action="@actionUrl" class="row g-3" style="max-width: 560px;">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-12">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Floor" class="form-label"></label>
+        <input asp-for="Floor" type="number" class="form-control" min="0" max="20" />
+        <span asp-validation-for="Floor" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Capacity" class="form-label"></label>
+        <input asp-for="Capacity" type="number" class="form-control" min="1" max="50" />
+        <span asp-validation-for="Capacity" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 form-check ms-2">
+        <input asp-for="HasProjector" class="form-check-input" />
+        <label asp-for="HasProjector" class="form-check-label">Has projector</label>
+    </div>
+
+    <div class="col-md-6 form-check ms-2">
+        <input asp-for="HasTv" class="form-check-input" />
+        <label asp-for="HasTv" class="form-check-label">Has TV</label>
+    </div>
+
+    @if (isEdit)
+    {
+        <div class="col-12 form-check ms-2">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Active</label>
+        </div>
+    }
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-outline-secondary" href="/Admin/Rooms">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
