@@ -1,6 +1,7 @@
+using RoomBooking.Web.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using RoomBooking.Web.Domain.Entities;
+
 
 namespace RoomBooking.Web.Data;
 
