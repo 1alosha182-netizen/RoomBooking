@@ -16,13 +16,13 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226011721_InitialCreate";
+    public override string LastMigrationId => "20261226042821_SyncModelChanges";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("ProductVersion", "11.0.0")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -185,8 +185,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("FullName")
                     .IsRequired()
-                    .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<bool>("LockoutEnabled")
                     .HasColumnType("bit");
@@ -275,9 +274,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("UserId");
+                b.HasIndex("RoomId", "StartTime", "EndTime");
 
-                b.HasIndex("RoomId", "StartTime");
+                b.HasIndex("UserId", "StartTime", "EndTime");
 
                 b.ToTable("Bookings");
             });
@@ -306,9 +305,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("bit");
 
                 b.Property<bool>("IsActive")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("bit")
-                    .HasDefaultValue(true);
+                    .HasColumnType("bit");
 
                 b.Property<string>("Name")
                     .IsRequired()
@@ -383,7 +380,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.HasOne("RoomBooking.Web.Domain.Entities.ApplicationUser", "User")
-                    .WithMany("Bookings")
+                    .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
@@ -391,11 +388,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Room");
 
                 b.Navigation("User");
-            });
-
-        modelBuilder.Entity("RoomBooking.Web.Domain.Entities.ApplicationUser", b =>
-            {
-                b.Navigation("Bookings");
             });
 
         modelBuilder.Entity("RoomBooking.Web.Domain.Entities.Room", b =>

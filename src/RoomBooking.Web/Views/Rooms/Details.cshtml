@@ -14,12 +14,14 @@
     </div>
     <div class="d-flex gap-2">
         <a class="btn btn-primary"
-           asp-controller="Bookings" asp-action="Create"
+           asp-area=""
+           asp-controller="Bookings"
+           asp-action="Create"
            asp-route-roomId="@Model.Room.Id"
            asp-route-date="@Model.SelectedDateRome.ToString("yyyy-MM-dd")">
             Book this room
         </a>
-        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Rooms" asp-action="Index">Back</a>
     </div>
 </div>
 
@@ -44,7 +46,7 @@ else
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>Time (Europe/Rome)</th>
+                <th>Date & Time (Europe/Rome)</th>
                 <th>Title</th>
                 <th>Booked by</th>
                 <th>Status</th>
@@ -54,7 +56,10 @@ else
             @foreach (var b in Model.Bookings)
             {
                 <tr>
-                    <td>@b.StartTimeRome.ToString("HH:mm") – @b.EndTimeRome.ToString("HH:mm")</td>
+                    <td>
+                        @b.StartTimeRome.ToString("yyyy-MM-dd")
+                        @b.StartTimeRome.ToString("HH:mm") – @b.EndTimeRome.ToString("HH:mm")
+                    </td>
                     <td>
                         <strong>@b.Title</strong>
                         @if (!string.IsNullOrWhiteSpace(b.Description))

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RoomBooking.Web.Application.DTOs;
 using RoomBooking.Web.Application.Services;
+using RoomBooking.Web.Application.Time;
 using RoomBooking.Web.Domain.Entities;
 using RoomBooking.Web.Domain.Exceptions;
 
@@ -23,6 +24,19 @@ public class BookingsController : ControllerBase
     {
         _bookingService = bookingService;
         _createValidator = createValidator;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyList<BookingDto>>> GetByRoom(
+        [FromQuery] int roomId,
+        [FromQuery] DateOnly? date,
+        CancellationToken cancellationToken)
+    {
+        var targetDate = date ?? DateOnly.FromDateTime(
+            RomeTimeConverter.ToRomeTime(DateTime.UtcNow));
+
+        var bookings = await _bookingService.GetForRoomAndDayAsync(roomId, targetDate, cancellationToken);
+        return Ok(bookings);
     }
 
     [HttpGet("my")]
@@ -62,7 +76,6 @@ public class BookingsController : ControllerBase
         {
             return Forbid();
         }
-    
     }
 
     [HttpPost]
@@ -132,3 +145,4 @@ public class BookingsController : ControllerBase
     private string? GetUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier);
     private bool IsAdmin() => User.IsInRole("Admin");
 }
+

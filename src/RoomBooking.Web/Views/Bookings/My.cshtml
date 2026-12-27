@@ -2,6 +2,7 @@
 @model RoomBooking.Web.Models.ViewModels.MyBookingsViewModel
 @{
     ViewData["Title"] = "My Bookings";
+    var bookings = Model.Bookings ?? [];
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -18,7 +19,7 @@
        asp-action="My" asp-route-status="@BookingStatus.Cancelled">Cancelled</a>
 </div>
 
-@if (Model.Bookings.Count == 0)
+@if (bookings.Count == 0)
 {
     <div class="alert alert-info">No bookings found.</div>
 }
@@ -35,7 +36,7 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var b in Model.Bookings)
+            @foreach (var b in bookings)
             {
                 var canCancel = b.Status == BookingStatus.Active && b.StartTimeUtc > DateTime.UtcNow;
                 <tr>
