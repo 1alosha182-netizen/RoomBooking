@@ -1,0 +1,63 @@
+﻿@model IReadOnlyList<RoomBooking.Web.Application.DTOs.BookingDto>
+@using RoomBooking.Web.Domain.Entities
+@{
+    ViewData["Title"] = "All Bookings";
+    var selectedStatus = ViewData["SelectedStatus"] as BookingStatus?;
+    var selectedRoomId = ViewData["SelectedRoomId"] as int?;
+}
+
+<h1 class="h3 mb-3">All Bookings (Admin)</h1>
+
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label" for="roomId">Room ID</label>
+        <input type="number" class="form-control" id="roomId" name="roomId" value="@selectedRoomId" min="1" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label" for="status">Status</label>
+        <select class="form-select" id="status" name="status">
+            <option value="">All</option>
+            <option value="Active" selected="@(selectedStatus == BookingStatus.Active)">Active</option>
+            <option value="Cancelled" selected="@(selectedStatus == BookingStatus.Cancelled)">Cancelled</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Bookings" asp-action="All">Reset</a>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No bookings found.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Room</th>
+                <th>User</th>
+                <th>Title</th>
+                <th>Start (UTC)</th>
+                <th>End (UTC)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.Id</td>
+                    <td>@b.RoomName (@b.RoomId)</td>
+                    <td>@b.UserId</td>
+                    <td>@b.Title</td>
+                    <td>@b.StartTimeUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@b.EndTimeUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@b.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

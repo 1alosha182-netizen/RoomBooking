@@ -53,6 +53,15 @@ public class BookingService : IBookingService
         return bookings.Select(b => b.ToDto()).ToList();
     }
 
+    public async Task<IReadOnlyList<BookingDto>> GetAllBookingsAsync(
+        BookingStatus? status = null,
+        int? roomId = null,
+        CancellationToken cancellationToken = default)
+    {
+        var bookings = await _bookingRepository.GetAllAsync(status, roomId, cancellationToken);
+        return bookings.Select(b => b.ToDto()).ToList();
+    }
+
     public async Task<BookingDto> CreateAsync(CreateBookingDto dto, string userId, CancellationToken cancellationToken = default)
     {
         var startUtc = DateTime.SpecifyKind(dto.StartTimeUtc, DateTimeKind.Utc);

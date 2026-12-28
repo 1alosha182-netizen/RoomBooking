@@ -54,6 +54,17 @@ public class BookingsController : ControllerBase
         return Ok(bookings);
     }
 
+    [HttpGet("all")]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult<IReadOnlyList<BookingDto>>> GetAll(
+        [FromQuery] BookingStatus? status,
+        [FromQuery] int? roomId,
+        CancellationToken cancellationToken)
+    {
+        var bookings = await _bookingService.GetAllBookingsAsync(status, roomId, cancellationToken);
+        return Ok(bookings);
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<BookingDto>> GetById(int id, CancellationToken cancellationToken)
     {
@@ -145,4 +156,3 @@ public class BookingsController : ControllerBase
     private string? GetUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier);
     private bool IsAdmin() => User.IsInRole("Admin");
 }
-

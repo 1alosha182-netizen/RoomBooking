@@ -57,6 +57,32 @@ public class BookingRepository : IBookingRepository
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Booking>> GetAllAsync(
+        BookingStatus? status = null,
+        int? roomId = null,
+        CancellationToken cancellationToken = default)
+    {
+        var query = _context.Bookings
+            .AsNoTracking()
+            .Include(b => b.Room)
+            .Include(b => b.User)
+            .AsQueryable();
+
+        if (status.HasValue)
+        {
+            query = query.Where(b => b.Status == status.Value);
+        }
+
+        if (roomId.HasValue)
+        {
+            query = query.Where(b => b.RoomId == roomId.Value);
+        }
+
+        return await query
+            .OrderByDescending(b => b.StartTime)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<int> CountFutureActiveByRoomAsync(
         int roomId,
         DateTime nowUtc,

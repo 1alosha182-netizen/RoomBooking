@@ -41,6 +41,18 @@ public class BookingsController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> All(BookingStatus? status, int? roomId, CancellationToken cancellationToken)
+    {
+        var bookings = await _bookingService.GetAllBookingsAsync(status, roomId, cancellationToken);
+
+        ViewData["SelectedStatus"] = status;
+        ViewData["SelectedRoomId"] = roomId;
+
+        return View(bookings);
+    }
+
+    [HttpGet]
     public async Task<IActionResult> Create(int roomId, DateOnly? date, CancellationToken cancellationToken)
     {
         try
@@ -160,7 +172,6 @@ public class BookingsController : Controller
         }
         catch (NotFoundException)
         {
-
         }
     }
 

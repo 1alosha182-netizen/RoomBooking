@@ -1,0 +1,11 @@
+ .../Controllers/Admin/RoomsController.cs           | 136 [31m---------------------[m
+ .../Controllers/Api/BookingsController.cs          |  16 [32m++[m[31m-[m
+ .../Controllers/Mvc/BookingsController.cs          |  91 [32m+++++++++[m[31m-----[m
+ .../ApplicationDbContextModelSnapshot.cs           |  22 [32m++[m[31m--[m
+ src/RoomBooking.Web/Program.cs                     |   2 [32m+[m
+ src/RoomBooking.Web/RoomBooking.Web.csproj         |  19 [32m++[m[31m-[m
+ src/RoomBooking.Web/Views/Bookings/Create.cshtml   |  67 [32m++++++[m[31m----[m
+ src/RoomBooking.Web/Views/Bookings/My.cshtml       |   5 [32m+[m[31m-[m
+ src/RoomBooking.Web/Views/Rooms/Details.cshtml     |  13 [32m+[m[31m-[m
+ src/RoomBooking.Web/Views/Rooms/Index.cshtml       |  59 [32m++++[m[31m-----[m
+ 10 files changed, 184 insertions(+), 246 deletions(-)

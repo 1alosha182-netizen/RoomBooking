@@ -14,6 +14,10 @@ public interface IBookingRepository
         string userId,
         BookingStatus? status = null,
         CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Booking>> GetAllAsync(
+        BookingStatus? status = null,
+        int? roomId = null,
+        CancellationToken cancellationToken = default);
     Task<int> CountFutureActiveByRoomAsync(
         int roomId,
         DateTime nowUtc,

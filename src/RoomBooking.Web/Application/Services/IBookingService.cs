@@ -17,6 +17,11 @@ public interface IBookingService
         BookingStatus? status = null,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<BookingDto>> GetAllBookingsAsync(
+        BookingStatus? status = null,
+        int? roomId = null,
+        CancellationToken cancellationToken = default);
+
     Task<BookingDto> CreateAsync(CreateBookingDto dto, string userId, CancellationToken cancellationToken = default);
 
     Task CancelAsync(int id, string userId, bool isAdmin, CancellationToken cancellationToken = default);
